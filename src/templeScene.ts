@@ -65,8 +65,10 @@ export function mountTempleScene(container: HTMLElement, pillarImageUrl: string)
     for (let index = 0; index < columnList.length; index++) {
       const column = columnList[index];
       const side = index === 0 ? -1 : 1;
+      // A tall viewport needs the artwork to extend beyond both its top and bottom.
+      // Keep its aspect ratio so the capitals and bases never look cropped mid-air.
       column.position.x = side * (mobile ? 2.55 : 4.7);
-      column.scale.x = mobile ? 0.64 : 1;
+      column.scale.setScalar(mobile ? 1.42 : 1);
     }
     render();
   };
