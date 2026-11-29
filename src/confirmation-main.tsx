@@ -14,10 +14,8 @@ function Confirmation() {
     const context = gsap.context(() => {
       gsap.fromTo('.welcome-copy > *', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' });
       gsap.timeline({ scrollTrigger: { trigger: '.courtyard-story', start: 'top top', end: 'bottom bottom', scrub: 1.1, invalidateOnRefresh: true } })
-        .fromTo('.temple-distance', { scale: 1.02, yPercent: 0 }, { scale: 1.16, yPercent: 2, duration: 2.5, ease: 'none' }, 0)
-        .fromTo('.temple-clouds', { xPercent: -3, autoAlpha: 0.22 }, { xPercent: 4, autoAlpha: 0.4, duration: 2.5, ease: 'none' }, 0)
-        .fromTo('.temple-left', { xPercent: 23, scale: 1 }, { xPercent: 17, scale: 1.28, duration: 2.5, ease: 'none' }, 0)
-        .fromTo('.temple-right', { xPercent: -23, scale: 1 }, { xPercent: -17, scale: 1.28, duration: 2.5, ease: 'none' }, 0)
+        .fromTo('.temple-distance', { scale: 1, yPercent: 0 }, { scale: 1.32, yPercent: 3, duration: 2.5, ease: 'none' }, 0)
+        .fromTo('.temple-clouds', { xPercent: -3, autoAlpha: 0.12 }, { xPercent: 4, autoAlpha: 0.3, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.temple-rays', { autoAlpha: 0.08, rotation: -4 }, { autoAlpha: 0.38, rotation: 0, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.temple-shade', { autoAlpha: 0.35 }, { autoAlpha: 0.12, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.scene-caption', { autoAlpha: 0, y: 30, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.9, ease: 'power2.out' }, 0.75);
@@ -40,13 +38,11 @@ function Confirmation() {
         <p className="welcome-note">IA, startups e negócios do Brasil e do mundo. Aos sábados, um resumão para ligar os pontos da semana.</p>
         <a className="scroll-link" href="#seu-lugar">Veja o lugar que espera por você <span aria-hidden="true">↓</span></a>
       </div></section>
-      <section id="seu-lugar" className="courtyard-story" aria-label="O templo se abre para sua próxima ideia"><div className="courtyard-sticky">
-        <div className="courtyard-art" role="img" aria-label="Colunas de um templo grego se abrem sobre um pátio de pedra sob nuvens iluminadas">
+      <section id="seu-lugar" className="courtyard-story" aria-label="Uma aproximação pelo templo"><div className="courtyard-sticky">
+        <div className="courtyard-art" role="img" aria-label="Vista de um pátio grego sob nuvens iluminadas">
           <img className="temple-distance" src={asset('confirmation-temple-background.jpg')} alt="" />
           <img className="temple-clouds" src={asset('confirmation-clouds.png')} alt="" />
           <div className="temple-rays" aria-hidden="true" />
-          <img className="temple-left" src={asset('confirmation-pillars.png')} alt="" />
-          <img className="temple-right" src={asset('confirmation-pillars.png')} alt="" />
           <div className="temple-shade" aria-hidden="true" />
         </div>
         <div className="scene-caption"><span>FOR BUILDERS</span><h2>Tem lugar para<br /><em>a sua próxima ideia.</em></h2><p>Amanhã, às 7h, começa a sua primeira leitura.</p></div>
