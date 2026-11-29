@@ -2,23 +2,20 @@ import * as THREE from 'three';
 
 type TempleScene = { update: (progress: number) => void; dispose: () => void };
 
-function cropColumn(image: HTMLImageElement, side: 'left' | 'right') {
-  const cropWidth = 320;
+function columnTexture(image: HTMLImageElement, side: 'left' | 'right', mobile: boolean) {
+  const cropWidth = mobile ? 320 : image.naturalWidth;
   const canvas = document.createElement('canvas');
   canvas.width = cropWidth;
   canvas.height = image.naturalHeight;
   const context = canvas.getContext('2d')!;
-  context.drawImage(image, side === 'left' ? 0 : image.naturalWidth - cropWidth, 0, cropWidth, image.naturalHeight, 0, 0, cropWidth, image.naturalHeight);
-  // Feather the outside edge into the still artwork. A hard rectangular edge
-  // becomes visible on wide monitors as the camera moves past each column.
-  context.globalCompositeOperation = 'destination-in';
-  const edge = side === 'left'
-    ? context.createLinearGradient(0, 0, 96, 0)
-    : context.createLinearGradient(cropWidth, 0, cropWidth - 96, 0);
-  edge.addColorStop(0, 'rgba(0,0,0,0)');
-  edge.addColorStop(1, 'rgba(0,0,0,1)');
-  context.fillStyle = edge;
-  context.fillRect(0, 0, cropWidth, image.naturalHeight);
+  if (mobile) {
+    context.drawImage(image, side === 'left' ? 0 : image.naturalWidth - cropWidth, 0, cropWidth, image.naturalHeight, 0, 0, cropWidth, image.naturalHeight);
+  } else {
+    // Keep each desktop plane as wide as the original composition. Its outside
+    // edge stays beyond the viewport throughout the camera move.
+    context.drawImage(image, 0, 0);
+    context.clearRect(side === 'left' ? image.naturalWidth / 2 : 0, 0, image.naturalWidth / 2, image.naturalHeight);
+  }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
@@ -36,20 +33,24 @@ export function mountTempleScene(container: HTMLElement, pillarImageUrl: string)
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100);
   const textureList: THREE.Texture[] = [];
   const materialList: THREE.Material[] = [];
-  const columnList: THREE.Mesh[] = [];
-  const geometry = new THREE.PlaneGeometry(2.65, 7.8);
+  const columnList: Array<{ mesh: THREE.Mesh; side: -1 | 1; mobile: boolean }> = [];
+  const geometries = [new THREE.PlaneGeometry(2.65, 7.8), new THREE.PlaneGeometry(imageAspectWidth(), 7.8)];
+
+  function imageAspectWidth() { return 7.8 * (1672 / 941); }
 
   const image = new Image();
   image.onload = () => {
-    for (const side of ['left', 'right'] as const) {
-      const texture = cropColumn(image, side);
-      textureList.push(texture);
-      const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, side: THREE.DoubleSide, depthWrite: false });
-      materialList.push(material);
-      const column = new THREE.Mesh(geometry, material);
-      column.position.set(side === 'left' ? -4.7 : 4.7, 0, 4.3);
-      columnList.push(column);
-      scene.add(column);
+    for (const mobile of [false, true]) {
+      for (const side of ['left', 'right'] as const) {
+        const texture = columnTexture(image, side, mobile);
+        textureList.push(texture);
+        const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+        materialList.push(material);
+        const column = new THREE.Mesh(geometries[mobile ? 0 : 1], material);
+        column.position.z = 4.3;
+        columnList.push({ mesh: column, side: side === 'left' ? -1 : 1, mobile });
+        scene.add(column);
+      }
     }
     updateCamera();
   };
@@ -72,13 +73,18 @@ export function mountTempleScene(container: HTMLElement, pillarImageUrl: string)
     camera.updateProjectionMatrix();
     camera.position.set(pointerX * (1 - progress), pointerY * (1 - progress), 12.5 - progress * 10.9);
     camera.lookAt(pointerX * 0.25, pointerY * 0.2, -4);
-    for (let index = 0; index < columnList.length; index++) {
-      const column = columnList[index];
-      const side = index === 0 ? -1 : 1;
-      // A tall viewport needs the artwork to extend beyond both its top and bottom.
-      // Keep its aspect ratio so the capitals and bases never look cropped mid-air.
-      column.position.x = side * (mobile ? 2.55 : 4.7);
-      column.scale.setScalar(mobile ? 1.42 : 1);
+    const distance = Math.max(0.1, camera.position.z - 4.3);
+    const viewHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * distance;
+    const viewWidth = viewHeight * camera.aspect;
+    for (const column of columnList) {
+      column.mesh.visible = column.mobile === mobile;
+      if (column.mobile) {
+        column.mesh.position.x = column.side * 2.55;
+        column.mesh.scale.setScalar(1.42);
+      } else {
+        column.mesh.position.x = 0;
+        column.mesh.scale.setScalar(Math.max(1, viewWidth / imageAspectWidth(), viewHeight / 7.8) * 1.04);
+      }
     }
     render();
   };
@@ -108,7 +114,7 @@ export function mountTempleScene(container: HTMLElement, pillarImageUrl: string)
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointer);
       cancelAnimationFrame(frame);
-      geometry.dispose();
+      geometries.forEach(geometry => geometry.dispose());
       textureList.forEach(texture => texture.dispose());
       materialList.forEach(material => material.dispose());
       renderer.dispose();
