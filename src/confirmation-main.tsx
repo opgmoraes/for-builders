@@ -13,14 +13,14 @@ function Confirmation() {
   useLayoutEffect(() => {
     const context = gsap.context(() => {
       gsap.fromTo('.welcome-copy > *', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' });
-      gsap.timeline({ scrollTrigger: { trigger: '.courtyard-story', start: 'top top', end: 'bottom bottom', scrub: 1.5, invalidateOnRefresh: true } })
-        .fromTo('.temple-distance', { scale: 1.2, yPercent: 5 }, { scale: 1, yPercent: 0, duration: 3, ease: 'none' }, 0)
-        .fromTo('.temple-clouds', { xPercent: -9, yPercent: 4, autoAlpha: 0.16 }, { xPercent: 9, yPercent: -4, autoAlpha: 0.48, duration: 3, ease: 'none' }, 0)
-        .fromTo('.temple-left', { xPercent: 23, scale: 1.12 }, { xPercent: -20, scale: 1.02, duration: 2.5, ease: 'none' }, 0)
-        .fromTo('.temple-right', { xPercent: -23, scale: 1.12 }, { xPercent: 20, scale: 1.02, duration: 2.5, ease: 'none' }, 0)
-        .fromTo('.temple-rays', { autoAlpha: 0.12, rotation: -9 }, { autoAlpha: 0.42, rotation: 0, duration: 2.3, ease: 'none' }, 0.2)
-        .fromTo('.temple-shade', { autoAlpha: 0.42 }, { autoAlpha: 0.2, duration: 2.5, ease: 'none' }, 0)
-        .fromTo('.scene-caption', { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 0.4);
+      gsap.timeline({ scrollTrigger: { trigger: '.courtyard-story', start: 'top top', end: 'bottom bottom', scrub: 1.1, invalidateOnRefresh: true } })
+        .fromTo('.temple-distance', { scale: 1.02, yPercent: 0 }, { scale: 1.16, yPercent: 2, duration: 2.5, ease: 'none' }, 0)
+        .fromTo('.temple-clouds', { xPercent: -3, autoAlpha: 0.22 }, { xPercent: 4, autoAlpha: 0.4, duration: 2.5, ease: 'none' }, 0)
+        .fromTo('.temple-left', { xPercent: 23, scale: 1 }, { xPercent: 17, scale: 1.28, duration: 2.5, ease: 'none' }, 0)
+        .fromTo('.temple-right', { xPercent: -23, scale: 1 }, { xPercent: -17, scale: 1.28, duration: 2.5, ease: 'none' }, 0)
+        .fromTo('.temple-rays', { autoAlpha: 0.08, rotation: -4 }, { autoAlpha: 0.38, rotation: 0, duration: 2.5, ease: 'none' }, 0)
+        .fromTo('.temple-shade', { autoAlpha: 0.35 }, { autoAlpha: 0.12, duration: 2.5, ease: 'none' }, 0)
+        .fromTo('.scene-caption', { autoAlpha: 0, y: 30, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.9, ease: 'power2.out' }, 0.75);
     });
     return () => context.revert();
   }, []);

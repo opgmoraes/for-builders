@@ -39,3 +39,5 @@
 .courtyard-art>.temple-left{left:-30%;clip-path:inset(0 50% 0 0)}
 .courtyard-art>.temple-right{left:auto;right:-30%;clip-path:inset(0 0 0 50%)}
 @media(max-width:700px){.courtyard-art>.temple-left,.courtyard-art>.temple-right{width:220%;clip-path:none}.courtyard-art>.temple-left{left:-50%}.courtyard-art>.temple-right{left:auto;right:-50%}}
+.courtyard-story{height:235svh}
+@media(max-width:700px){.courtyard-story{height:205svh}}
