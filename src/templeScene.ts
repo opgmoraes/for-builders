@@ -47,7 +47,7 @@ export function mountTempleScene(container: HTMLElement, pillarImageUrl: string)
         const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, side: THREE.DoubleSide, depthWrite: false });
         materialList.push(material);
         const column = new THREE.Mesh(geometries[mobile ? 0 : 1], material);
-        column.position.z = 4.3;
+        column.position.z = 4.3 + (side === 'left' ? -0.16 : 0.16);
         columnList.push({ mesh: column, side: side === 'left' ? -1 : 1, mobile });
         scene.add(column);
       }
@@ -79,10 +79,10 @@ export function mountTempleScene(container: HTMLElement, pillarImageUrl: string)
     for (const column of columnList) {
       column.mesh.visible = column.mobile === mobile;
       if (column.mobile) {
-        column.mesh.position.x = column.side * 2.55;
+        column.mesh.position.x = column.side * (2.55 + travel * 0.1);
         column.mesh.scale.setScalar(1.42);
       } else {
-        column.mesh.position.x = 0;
+        column.mesh.position.x = column.side * travel * 0.12;
         column.mesh.scale.setScalar(Math.max(1, viewWidth / imageAspectWidth(), viewHeight / 7.8) * 1.04);
       }
     }
