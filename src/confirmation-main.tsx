@@ -19,6 +19,8 @@ function Confirmation() {
       gsap.fromTo('.welcome-copy > *', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' });
       gsap.timeline({ scrollTrigger: { trigger: '.courtyard-story', start: 'top top', end: 'bottom bottom', scrub: 1.15, invalidateOnRefresh: true, onUpdate: self => temple?.update(self.progress) } })
         .fromTo('.temple-distance', { scale: 1, yPercent: 0 }, { scale: 1.11, yPercent: 1, duration: 2.5, ease: 'none' }, 0)
+        .fromTo('.temple-atmosphere', { autoAlpha: 0.14, xPercent: -3, yPercent: 4 }, { autoAlpha: 0.42, xPercent: 3, yPercent: -5, duration: 2.5, ease: 'none' }, 0)
+        .fromTo('.temple-glow', { autoAlpha: 0.18, xPercent: -2, scale: 0.95 }, { autoAlpha: 0.5, xPercent: 3, scale: 1.08, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.temple-rays', { autoAlpha: 0.08, rotation: -4 }, { autoAlpha: 0.38, rotation: 0, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.temple-shade', { autoAlpha: 0.35 }, { autoAlpha: 0.12, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.scene-caption', { autoAlpha: 0, y: 34, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.85, ease: 'power2.out' }, 1.05);
@@ -45,6 +47,8 @@ function Confirmation() {
         <div className="courtyard-art" role="img" aria-label="Vista de um pátio grego sob nuvens iluminadas">
           <img className="temple-distance" src={asset('confirmation-temple-background.jpg')} alt="" />
           <div className="temple-volume" ref={templeRef} aria-hidden="true" />
+          <div className="temple-atmosphere" aria-hidden="true" />
+          <div className="temple-glow" aria-hidden="true" />
           <div className="temple-rays" aria-hidden="true" />
           <div className="temple-shade" aria-hidden="true" />
         </div>

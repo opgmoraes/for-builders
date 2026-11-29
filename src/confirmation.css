@@ -44,4 +44,7 @@
 .courtyard-story{height:265svh}
 .temple-volume{position:absolute;z-index:3;inset:0;pointer-events:none;overflow:hidden}
 .temple-canvas{display:block;width:100%;height:100%}
+.temple-atmosphere,.temple-glow{position:absolute;inset:0;pointer-events:none;will-change:transform,opacity}
+.temple-atmosphere{z-index:4;background:radial-gradient(ellipse 65% 22% at 51% 92%,rgba(239,218,176,.34),transparent 72%);filter:blur(18px);mix-blend-mode:screen}
+.temple-glow{z-index:4;background:radial-gradient(ellipse 35% 60% at 88% 16%,rgba(255,218,153,.22),transparent 77%);mix-blend-mode:screen}
 @media(max-width:700px){.courtyard-story{height:230svh}.courtyard-art>.temple-distance{width:100%;left:0}}

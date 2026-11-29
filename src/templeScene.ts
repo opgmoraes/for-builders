@@ -57,22 +57,22 @@ export function mountTempleScene(container: HTMLElement, pillarImageUrl: string)
   image.src = pillarImageUrl;
 
   let progress = 0;
+  let targetProgress = 0;
   let pointerX = 0;
   let pointerY = 0;
+  let targetPointerX = 0;
+  let targetPointerY = 0;
   let frame = 0;
   let visible = true;
-  const render = () => {
-    if (!visible) return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => renderer.render(scene, camera));
-  };
+  const render = () => { if (visible) renderer.render(scene, camera); };
   const updateCamera = () => {
     const mobile = container.clientWidth < 700;
     camera.fov = mobile ? 64 : 46;
     camera.aspect = container.clientWidth / Math.max(1, container.clientHeight);
     camera.updateProjectionMatrix();
-    camera.position.set(pointerX * (1 - progress), pointerY * (1 - progress), 12.5 - progress * 10.9);
-    camera.lookAt(pointerX * 0.25, pointerY * 0.2, -4);
+    const travel = progress * progress * (3 - 2 * progress);
+    camera.position.set(pointerX * (1 - travel), pointerY * (1 - travel) + travel * 0.12, 12.5 - travel * 10.9);
+    camera.lookAt(pointerX * 0.3, pointerY * 0.22, -4);
     const distance = Math.max(0.1, camera.position.z - 4.3);
     const viewHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * distance;
     const viewWidth = viewHeight * camera.aspect;
@@ -88,10 +88,20 @@ export function mountTempleScene(container: HTMLElement, pillarImageUrl: string)
     }
     render();
   };
-  const onPointer = (event: PointerEvent) => {
-    pointerX = (event.clientX / window.innerWidth - 0.5) * 0.45;
-    pointerY = (event.clientY / window.innerHeight - 0.5) * 0.16;
+  const animate = () => {
+    frame = 0;
+    if (!visible) return;
+    progress += (targetProgress - progress) * 0.085;
+    pointerX += (targetPointerX - pointerX) * 0.07;
+    pointerY += (targetPointerY - pointerY) * 0.07;
     updateCamera();
+    if (Math.abs(targetProgress - progress) > 0.0002 || Math.abs(targetPointerX - pointerX) > 0.0002 || Math.abs(targetPointerY - pointerY) > 0.0002) frame = requestAnimationFrame(animate);
+  };
+  const requestMotion = () => { if (visible && !frame) frame = requestAnimationFrame(animate); };
+  const onPointer = (event: PointerEvent) => {
+    targetPointerX = (event.clientX / window.innerWidth - 0.5) * 0.7;
+    targetPointerY = (event.clientY / window.innerHeight - 0.5) * 0.24;
+    requestMotion();
   };
   const resize = () => {
     renderer.setSize(container.clientWidth, container.clientHeight, false);
@@ -99,7 +109,7 @@ export function mountTempleScene(container: HTMLElement, pillarImageUrl: string)
   };
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible) render();
+    if (visible) requestMotion();
   }, { rootMargin: '100px' });
   observer.observe(container);
   window.addEventListener('resize', resize);
@@ -107,7 +117,7 @@ export function mountTempleScene(container: HTMLElement, pillarImageUrl: string)
   resize();
 
   return {
-    update(value) { progress = Math.max(0, Math.min(1, value)); updateCamera(); },
+    update(value) { targetProgress = Math.max(0, Math.min(1, value)); requestMotion(); },
     dispose() {
       image.onload = null;
       observer.disconnect();
