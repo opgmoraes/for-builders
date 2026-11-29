@@ -1,7 +1,8 @@
-import React, { useLayoutEffect } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountTempleScene } from './templeScene';
 import './confirmation.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -10,17 +11,20 @@ const home = import.meta.env.BASE_URL;
 
 function Confirmation() {
   const isPreview = new URLSearchParams(window.location.search).has('preview');
+  const templeRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
+    let temple: ReturnType<typeof mountTempleScene> | undefined;
+    try { if (templeRef.current) temple = mountTempleScene(templeRef.current); } catch (error) { console.warn('3D temple unavailable; showing still artwork.', error); }
     const context = gsap.context(() => {
       gsap.fromTo('.welcome-copy > *', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' });
-      gsap.timeline({ scrollTrigger: { trigger: '.courtyard-story', start: 'top top', end: 'bottom bottom', scrub: 1.1, invalidateOnRefresh: true } })
-        .fromTo('.temple-distance', { scale: 1, yPercent: 0 }, { scale: 1.32, yPercent: 3, duration: 2.5, ease: 'none' }, 0)
+      gsap.timeline({ scrollTrigger: { trigger: '.courtyard-story', start: 'top top', end: 'bottom bottom', scrub: 1.15, invalidateOnRefresh: true, onUpdate: self => temple?.update(self.progress) } })
+        .fromTo('.temple-distance', { scale: 1, yPercent: 0 }, { scale: 1.11, yPercent: 1, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.temple-clouds', { xPercent: -3, autoAlpha: 0.12 }, { xPercent: 4, autoAlpha: 0.3, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.temple-rays', { autoAlpha: 0.08, rotation: -4 }, { autoAlpha: 0.38, rotation: 0, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.temple-shade', { autoAlpha: 0.35 }, { autoAlpha: 0.12, duration: 2.5, ease: 'none' }, 0)
-        .fromTo('.scene-caption', { autoAlpha: 0, y: 30, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.9, ease: 'power2.out' }, 0.75);
+        .fromTo('.scene-caption', { autoAlpha: 0, y: 34, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.85, ease: 'power2.out' }, 1.05);
     });
-    return () => context.revert();
+    return () => { context.revert(); temple?.dispose(); };
   }, []);
 
   return <>
@@ -42,6 +46,7 @@ function Confirmation() {
         <div className="courtyard-art" role="img" aria-label="Vista de um pátio grego sob nuvens iluminadas">
           <img className="temple-distance" src={asset('confirmation-temple-background.jpg')} alt="" />
           <img className="temple-clouds" src={asset('confirmation-clouds.png')} alt="" />
+          <div className="temple-volume" ref={templeRef} aria-hidden="true" />
           <div className="temple-rays" aria-hidden="true" />
           <div className="temple-shade" aria-hidden="true" />
         </div>
