@@ -14,12 +14,11 @@ function Confirmation() {
   const templeRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     let temple: ReturnType<typeof mountTempleScene> | undefined;
-    try { if (templeRef.current) temple = mountTempleScene(templeRef.current); } catch (error) { console.warn('3D temple unavailable; showing still artwork.', error); }
+    try { if (templeRef.current) temple = mountTempleScene(templeRef.current, asset('confirmation-pillars.png')); } catch (error) { console.warn('3D temple unavailable; showing still artwork.', error); }
     const context = gsap.context(() => {
       gsap.fromTo('.welcome-copy > *', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' });
       gsap.timeline({ scrollTrigger: { trigger: '.courtyard-story', start: 'top top', end: 'bottom bottom', scrub: 1.15, invalidateOnRefresh: true, onUpdate: self => temple?.update(self.progress) } })
         .fromTo('.temple-distance', { scale: 1, yPercent: 0 }, { scale: 1.11, yPercent: 1, duration: 2.5, ease: 'none' }, 0)
-        .fromTo('.temple-clouds', { xPercent: -3, autoAlpha: 0.12 }, { xPercent: 4, autoAlpha: 0.3, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.temple-rays', { autoAlpha: 0.08, rotation: -4 }, { autoAlpha: 0.38, rotation: 0, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.temple-shade', { autoAlpha: 0.35 }, { autoAlpha: 0.12, duration: 2.5, ease: 'none' }, 0)
         .fromTo('.scene-caption', { autoAlpha: 0, y: 34, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.85, ease: 'power2.out' }, 1.05);
@@ -45,7 +44,6 @@ function Confirmation() {
       <section id="seu-lugar" className="courtyard-story" aria-label="Uma aproximação pelo templo"><div className="courtyard-sticky">
         <div className="courtyard-art" role="img" aria-label="Vista de um pátio grego sob nuvens iluminadas">
           <img className="temple-distance" src={asset('confirmation-temple-background.jpg')} alt="" />
-          <img className="temple-clouds" src={asset('confirmation-clouds.png')} alt="" />
           <div className="temple-volume" ref={templeRef} aria-hidden="true" />
           <div className="temple-rays" aria-hidden="true" />
           <div className="temple-shade" aria-hidden="true" />
