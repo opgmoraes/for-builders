@@ -9,6 +9,16 @@ function cropColumn(image: HTMLImageElement, side: 'left' | 'right') {
   canvas.height = image.naturalHeight;
   const context = canvas.getContext('2d')!;
   context.drawImage(image, side === 'left' ? 0 : image.naturalWidth - cropWidth, 0, cropWidth, image.naturalHeight, 0, 0, cropWidth, image.naturalHeight);
+  // Feather the outside edge into the still artwork. A hard rectangular edge
+  // becomes visible on wide monitors as the camera moves past each column.
+  context.globalCompositeOperation = 'destination-in';
+  const edge = side === 'left'
+    ? context.createLinearGradient(0, 0, 96, 0)
+    : context.createLinearGradient(cropWidth, 0, cropWidth - 96, 0);
+  edge.addColorStop(0, 'rgba(0,0,0,0)');
+  edge.addColorStop(1, 'rgba(0,0,0,1)');
+  context.fillStyle = edge;
+  context.fillRect(0, 0, cropWidth, image.naturalHeight);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
