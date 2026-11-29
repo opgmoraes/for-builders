@@ -41,7 +41,7 @@ export function mountTempleScene(container: HTMLElement, pillarImageUrl: string)
       columnList.push(column);
       scene.add(column);
     }
-    render();
+    updateCamera();
   };
   image.src = pillarImageUrl;
 
