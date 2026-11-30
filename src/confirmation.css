@@ -61,6 +61,10 @@
 .confirmation-header .brand-image{display:block;width:112px;height:auto;object-fit:contain}
 .confirmation-footer .brand-symbol{width:45px;height:45px}
 .confirmation-footer .brand-image{display:block;width:145px;height:auto;object-fit:contain}
+.arrow-icon{display:inline-block;flex:none;width:17px;height:17px;vertical-align:middle}
+.header-return{display:inline-flex;align-items:center;gap:7px}
+.scroll-link .arrow-icon{width:17px;height:17px}
+.return-button .arrow-icon{width:16px;height:16px}
 @media(max-width:700px){
   .confirmation-header .brand-lockup,.confirmation-footer .brand-lockup{gap:6px}
   .confirmation-header{gap:8px}

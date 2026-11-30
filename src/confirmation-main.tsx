@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { mountTempleScene } from './templeScene';
+import { ArrowIcon } from './components/ArrowIcon';
 import './confirmation.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -36,7 +37,7 @@ function Confirmation() {
     <header className="confirmation-header">
       <a className="brand-lockup" href={home} aria-label="For Builders, voltar ao início"><img className="brand-symbol" src={asset('for-builders-fragmento.png')} alt="" /><img className="brand-image" src={asset('logo-transparent.png')} alt="" /></a>
       <span>Seu lugar está reservado</span>
-      <a className="header-return" href={home}>Voltar ao início <span aria-hidden="true">↗</span></a>
+      <a className="header-return" href={home}>Voltar ao início <ArrowIcon /></a>
     </header>
     <main>
       <section className="welcome" aria-labelledby="welcome-title"><div className="welcome-copy">
@@ -45,7 +46,7 @@ function Confirmation() {
         <p className="welcome-lede">{isPreview ? 'É assim que vamos receber você depois que a inscrição estiver conectada.' : 'Você entrou. Agora, a conversa continua na sua caixa de entrada.'}</p>
         <div className="delivery"><span className="delivery-time">7h</span><span>As edições chegarão pela manhã quando os envios começarem. Você já está na lista.</span></div>
         <p className="welcome-note">IA, startups e negócios do Brasil e do mundo. Aos sábados, um resumão para ligar os pontos da semana.</p>
-        <a className="scroll-link" href="#seu-lugar">Veja o lugar que espera por você <span aria-hidden="true">↓</span></a>
+        <a className="scroll-link" href="#seu-lugar">Veja o lugar que espera por você <ArrowIcon direction="down" /></a>
       </div></section>
       <section id="seu-lugar" className="courtyard-story" aria-label="Uma aproximação pelo templo"><div className="courtyard-sticky">
         <div className="courtyard-art" role="img" aria-label="Vista de um pátio grego sob nuvens iluminadas">
@@ -65,7 +66,7 @@ function Confirmation() {
       <section className="next-step" aria-labelledby="next-title">
         <p className="eyebrow">BEM-VINDO</p><h2 id="next-title">O primeiro passo<br /><em>já foi dado.</em></h2>
         <p>Quando os envios começarem, procure a For Builders na sua caixa de entrada. Se não encontrar a edição, confira também as abas Promoções e Spam.</p>
-        <a className="return-button" href={home}>Voltar à For Builders <span aria-hidden="true">↗</span></a>
+        <a className="return-button" href={home}>Voltar à For Builders <ArrowIcon /></a>
       </section>
     </main>
     <footer className="confirmation-footer"><div className="brand-lockup"><img className="brand-symbol" src={asset('for-builders-fragmento.png')} alt="" /><img className="brand-image" src={asset('logo-transparent.png')} alt="For Builders" /></div><span>Para quem está construindo algo.</span></footer>
