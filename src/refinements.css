@@ -407,13 +407,13 @@ footer.footer {
 
 /* The selected stone fragment accompanies the existing wordmark. */
 .brand-lockup{display:inline-flex;align-items:center;gap:9px;min-width:0}
-.brand-lockup .brand-symbol{display:block;position:static;flex:none;width:39px;height:40px;object-fit:contain;transform:scale(1.4)}
+.brand-lockup .brand-symbol{display:block;position:static;flex:none;width:56px;height:50px;object-fit:contain;transform:scale(1.3)}
 .brand-lockup .brand-image{display:block;position:static;flex:none;width:clamp(110px,12vw,164px);height:auto;object-fit:contain}
-.header .brand-lockup .brand-symbol{width:39px;height:40px}
+.header .brand-lockup .brand-symbol{width:56px;height:50px}
 .header .brand-lockup .brand-image{width:112px}
-.paper-top .brand-lockup .brand-symbol{width:34px;height:35px}
+.paper-top .brand-lockup .brand-symbol{width:42px;height:42px}
 .paper-top .brand-lockup .brand-image{width:125px}
-.footer-brand.brand-lockup .brand-symbol{width:36px;height:38px}
+.footer-brand.brand-lockup .brand-symbol{width:45px;height:45px}
 .footer-brand.brand-lockup .brand-image{width:138px}
 
 /* The source table plate is opaque; feather it into one continuous section. */
@@ -422,6 +422,7 @@ footer.footer {
 .table-stage{mask-image:radial-gradient(ellipse 85% 83% at 50% 50%,#000 72%,transparent 100%)}
 @media(max-width:760px){
   .brand-lockup{gap:6px}
-  .header .brand-lockup .brand-symbol{width:32px;height:34px}
+  .logo.brand-lockup{width:155px;flex-shrink:0}
+  .header .brand-lockup .brand-symbol{width:42px;height:39px}
   .header .brand-lockup .brand-image{width:101px}
 }
