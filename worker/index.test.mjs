@@ -88,3 +88,17 @@ test("rejects missing verification without contacting providers", async () => {
   assert.equal(result.status, 400);
   assert.deepEqual(await result.json(), { error: "verification_failed" });
 });
+
+test("admin route denies access until an allowed UID is configured", async () => {
+  const adminRequest = new Request("https://worker.example/admin/session", { headers: { origin } });
+  const result = await handleRequest(adminRequest, env);
+  assert.equal(result.status, 403);
+  assert.equal(result.headers.get("access-control-allow-origin"), origin);
+});
+
+test("admin route returns the verified account", async () => {
+  const adminRequest = new Request("https://worker.example/admin/session", { headers: { origin } });
+  const services = { verifyAdmin: async () => ({ uid: "owner", email: "owner@example.com" }) };
+  const result = await handleRequest(adminRequest, env, services);
+  assert.deepEqual(await result.json(), { ok: true, email: "owner@example.com" });
+});

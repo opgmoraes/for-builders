@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         index: fileURLToPath(new URL("./index.html", import.meta.url)),
         confirmacao: fileURLToPath(new URL("./confirmacao.html", import.meta.url)),
+        admin: fileURLToPath(new URL("./admin.html", import.meta.url)),
       },
     },
   },

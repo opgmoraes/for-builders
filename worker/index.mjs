@@ -1,6 +1,7 @@
 import { addContact } from "./resend.mjs";
 import { saveSubscriber } from "./firebase.mjs";
 import { verifyTurnstile } from "./turnstile.mjs";
+import { verifyAdmin } from "./admin-auth.mjs";
 
 export function normalizeEmail(value) {
   if (typeof value !== "string") return null;
@@ -14,24 +15,29 @@ function response(data, status, origin) {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
     "access-control-allow-origin": origin,
-    "access-control-allow-methods": "POST, OPTIONS",
-    "access-control-allow-headers": "content-type",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "content-type, authorization",
     vary: "Origin",
   } });
 }
 
-export async function handleRequest(request, env, services = { addContact, saveSubscriber, verifyTurnstile }) {
+export async function handleRequest(request, env, services = { addContact, saveSubscriber, verifyTurnstile, verifyAdmin }) {
   const origin = request.headers.get("origin");
   const allowed = origin === env.ALLOWED_ORIGIN || (env.DEV_ORIGIN && origin === env.DEV_ORIGIN);
   if (!allowed) return new Response("Forbidden", { status: 403 });
   const path = new URL(request.url).pathname;
-  if (path !== "/subscribe") return response({ error: "not_found" }, 404, origin);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: {
     "access-control-allow-origin": origin,
-    "access-control-allow-methods": "POST, OPTIONS",
-    "access-control-allow-headers": "content-type",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "content-type, authorization",
     vary: "Origin",
   } });
+  if (path === "/admin/session") {
+    if (request.method !== "GET") return response({ error: "method_not_allowed" }, 405, origin);
+    const admin = await services.verifyAdmin(request, env);
+    return admin ? response({ ok: true, email: admin.email }, 200, origin) : response({ error: "forbidden" }, 403, origin);
+  }
+  if (path !== "/subscribe") return response({ error: "not_found" }, 404, origin);
   if (request.method !== "POST") return response({ error: "method_not_allowed" }, 405, origin);
   if (!request.headers.get("content-type")?.startsWith("application/json")) return response({ error: "invalid_content_type" }, 415, origin);
   let body;
