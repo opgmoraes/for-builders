@@ -28,27 +28,54 @@ test("validates email and consent", async () => {
   assert.equal(missingConsent.status, 400);
 });
 
-test("normalizes email and saves only after Resend succeeds", async () => {
+test("normalizes email and records pending before Resend, then ready", async () => {
   const calls = [];
   const services = {
     verifyTurnstile: async () => true,
     addContact: async (_env, email) => calls.push(["resend", email]),
-    saveSubscriber: async (_env, email) => calls.push(["firestore", email]),
+    saveSubscriber: async (_env, email, state) => calls.push(["firestore", email, state]),
   };
   const result = await handleRequest(request({ email: "  USER@Example.COM ", consent: true }), env, services);
   assert.equal(result.status, 200);
-  assert.deepEqual(calls, [["resend", "user@example.com"], ["firestore", "user@example.com"]]);
+  assert.deepEqual(calls, [["firestore", "user@example.com", "pending"], ["resend", "user@example.com"], ["firestore", "user@example.com", "ready"]]);
 });
 
-test("does not confirm when a provider fails", async () => {
+test("leaves a pending record and does not confirm when Resend fails", async () => {
+  const calls = [];
   const services = {
     verifyTurnstile: async () => true,
     addContact: async () => { throw new Error("provider failed"); },
-    saveSubscriber: async () => { throw new Error("should not run"); },
+    saveSubscriber: async (_env, _email, state) => calls.push(state),
   };
   const result = await handleRequest(request({ email: "a@b.com", consent: true }), env, services);
   assert.equal(result.status, 503);
   assert.deepEqual(await result.json(), { error: "temporarily_unavailable" });
+  assert.deepEqual(calls, ["pending"]);
+});
+
+test("does not contact Resend when the pending Firestore write fails", async () => {
+  const services = {
+    verifyTurnstile: async () => true,
+    addContact: async () => { throw new Error("should not run"); },
+    saveSubscriber: async () => { throw new Error("Firestore unavailable"); },
+  };
+  const result = await handleRequest(request({ email: "a@b.com", consent: true }), env, services);
+  assert.equal(result.status, 503);
+});
+
+test("does not confirm when final Firestore write fails", async () => {
+  const calls = [];
+  const services = {
+    verifyTurnstile: async () => true,
+    addContact: async () => calls.push("resend"),
+    saveSubscriber: async (_env, _email, state) => {
+      calls.push(state);
+      if (state === "ready") throw new Error("Firestore unavailable");
+    },
+  };
+  const result = await handleRequest(request({ email: "a@b.com", consent: true }), env, services);
+  assert.equal(result.status, 503);
+  assert.deepEqual(calls, ["pending", "resend", "ready"]);
 });
 
 test("rejects missing verification without contacting providers", async () => {

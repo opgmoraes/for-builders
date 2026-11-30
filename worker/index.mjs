@@ -41,8 +41,9 @@ export async function handleRequest(request, env, services = { addContact, saveS
   if (body?.consent !== true) return response({ error: "consent_required" }, 400, origin);
   try {
     if (!await services.verifyTurnstile(env, body?.turnstileToken)) return response({ error: "verification_failed" }, 400, origin);
+    await services.saveSubscriber(env, email, "pending");
     await services.addContact(env, email);
-    await services.saveSubscriber(env, email);
+    await services.saveSubscriber(env, email, "ready");
   } catch (error) {
     console.error(error.message);
     return response({ error: "temporarily_unavailable" }, 503, origin);

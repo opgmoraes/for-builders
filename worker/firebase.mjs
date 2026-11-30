@@ -33,7 +33,8 @@ async function accessToken(serviceAccount, fetcher = fetch) {
   return body.access_token;
 }
 
-export async function saveSubscriber(env, email, fetcher = fetch) {
+export async function saveSubscriber(env, email, syncState, fetcher = fetch) {
+  if (syncState !== "pending" && syncState !== "ready") throw new Error("Invalid subscriber state");
   const serviceAccount = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON);
   if (serviceAccount.project_id !== env.FIREBASE_PROJECT_ID) throw new Error("Firebase project mismatch");
   const token = await accessToken(serviceAccount, fetcher);
@@ -43,6 +44,7 @@ export async function saveSubscriber(env, email, fetcher = fetch) {
   const body = { fields: {
     email: { stringValue: email },
     status: { stringValue: "subscribed" },
+    syncState: { stringValue: syncState },
     source: { stringValue: "landing" },
     lastSubmittedAt: { timestampValue: new Date().toISOString() },
     lastConsentAt: { timestampValue: new Date().toISOString() },
