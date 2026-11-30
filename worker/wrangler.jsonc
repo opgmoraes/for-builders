@@ -1,0 +1,16 @@
+{
+  "name": "for-builders-api",
+  "main": "index.mjs",
+  "compatibility_date": "2026-11-30",
+  "preview_urls": false,
+  "observability": { "enabled": true, "logs": { "enabled": true } },
+  "account_id": "f15b1b8d9d741288490257c78e2335ab",
+  "secrets": {
+    "required": ["RESEND_API_KEY", "FIREBASE_SERVICE_ACCOUNT_JSON", "TURNSTILE_SECRET_KEY"]
+  },
+  "vars": {
+    "FIREBASE_PROJECT_ID": "forbuilders-2deed",
+    "RESEND_SEGMENT_ID": "9a8d9c8f-2ca0-472b-b345-fef8dd0f8cda",
+    "ALLOWED_ORIGIN": "https://opgmoraes.github.io"
+  }
+}

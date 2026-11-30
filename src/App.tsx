@@ -74,7 +74,7 @@ return (<>
 <div className="faq-questions">
   <details><summary>A newsletter é gratuita?</summary><p>Sim. A edição será gratuita, e eventuais patrocínios terão identificação no e-mail.</p></details>
   <details><summary>Preciso entender de tecnologia?</summary><p>As notícias vêm com o contexto necessário para acompanhar, mesmo que você esteja começando.</p></details>
-  <details><summary>Já posso me inscrever?</summary><p>O formulário desta prévia demonstra como será a inscrição. O envio de edições ainda não está conectado.</p></details>
+  <details><summary>Já posso me inscrever?</summary><p>Sim. Depois que seu e-mail for registrado, você verá a página de confirmação. As edições começarão a chegar quando os envios forem anunciados.</p></details>
 </div>
 </section>
 <section className="final-scene">

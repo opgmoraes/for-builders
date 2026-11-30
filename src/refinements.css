@@ -399,6 +399,7 @@ footer.footer {
 }
 .faq summary::-webkit-details-marker {display:revert}
 .faq details p {margin:0 0 15px}
+.turnstile-wrap {display:flex;justify-content:center;min-height:34px;margin:12px auto 0}
 @media(max-width:760px) {
   .hero-stage {width:132%;margin-left:-16%;margin-right:0}
   .faq {grid-template-columns:1fr;gap:22px;padding-block:0 60px}
