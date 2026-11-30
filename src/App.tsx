@@ -7,7 +7,7 @@ useArtworkMotion();
 return (<>
 
 <header className="header wrap">
-<a className="logo" href="#" aria-label="For Builders, início"><img className="brand-image" src={asset('logo-transparent.png')} alt="" /></a>
+<a className="logo brand-lockup" href="#" aria-label="For Builders, início"><img className="brand-symbol" src={asset('for-builders-fragmento.png')} alt="" /><img className="brand-image" src={asset('logo-transparent.png')} alt="" /></a>
 <nav aria-label="Navegação principal"><a href="#edicao">O que você recebe</a><a href="#builders">Para quem constrói</a></nav>
 <a className="nav-cta" href="#inscricao">Quero fazer parte</a>
 </header>
@@ -47,7 +47,7 @@ return (<>
 <div className="edition-layout">
 <div className="edition-context"><p>Em cinco minutos, você acompanha as notícias e entende o que elas mudam para quem está criando um produto ou tocando um negócio.</p><a className="text-link" href="#inscricao">Quero receber a primeira edição</a></div>
 <div className="paper">
-<div className="paper-top"><img className="brand-image" src={asset('logo-transparent.png')} alt="For Builders" /><span>Prévia do formato</span></div>
+<div className="paper-top"><div className="brand-lockup"><img className="brand-symbol" src={asset('for-builders-fragmento.png')} alt="" /><img className="brand-image" src={asset('logo-transparent.png')} alt="For Builders" /></div><span>Prévia do formato</span></div>
 
 <h3>A história por trás da manchete</h3>
 <p>A história principal vem com o que aconteceu, o que está por trás e por que vale a sua atenção.</p>
@@ -82,6 +82,6 @@ return (<>
 <div className="landscape" aria-hidden="true"><img src={asset('horizonte.png')} alt="" loading="lazy" /><img src={asset('nuvens.png')} alt="" loading="lazy" /><img src={asset('templo.png')} alt="" loading="lazy" /><img className="landscape-logo" src={asset('logo-transparent.png')} alt="" loading="lazy" /><img src={asset('primeiro-plano.png')} alt="" loading="lazy" /></div>
 </section>
 </main>
-<footer className="footer wrap"><a className="footer-brand" href="#" aria-label="For Builders, início"><img className="brand-image" src={asset('logo-transparent.png')} alt="" /></a><p>Para quem está construindo algo.</p><a href="#inscricao">Voltar ao topo</a></footer>
+<footer className="footer wrap"><a className="footer-brand brand-lockup" href="#" aria-label="For Builders, início"><img className="brand-symbol" src={asset('for-builders-fragmento.png')} alt="" /><img className="brand-image" src={asset('logo-transparent.png')} alt="" /></a><p>Para quem está construindo algo.</p><a href="#inscricao">Voltar ao topo</a></footer>
 
 </>); }

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=STIX+Two+Text:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
 
 .hero{overflow:clip;min-height:100svh}
 .hero-copy{position:relative;padding-top:clamp(45px,7vh,95px)}
@@ -124,16 +124,16 @@
 
 /* The opening pairs a magazine headline with the actual subscription form. */
 :root {
-  --display: "STIX Two Text", Georgia, serif;
-  font-family:"Instrument Sans",Arial,sans-serif;
-  --paper:#f7f3ea;
-  --ink:#20262c;
+  --display: "Instrument Serif", Georgia, serif;
+  font-family:"DM Sans",Arial,sans-serif;
+  --paper:#f8f7f3;
+  --ink:#22211e;
   --blue:#233e58;
-  --terra:#7d472f;
+  --terra:#93452d;
 }
 h1,h2,.paper h3,.closing-line,.hero-quote blockquote,.guest-label h3 {
   font-family:var(--display);
-  font-weight:600;
+  font-weight:400;
 }
 .header {border-bottom:1px solid #8a9298}
 .logo .brand-image,.paper-top .brand-image,.footer-brand .brand-image {
@@ -403,4 +403,25 @@ footer.footer {
 @media(max-width:760px) {
   .hero-stage {width:132%;margin-left:-16%;margin-right:0}
   .faq {grid-template-columns:1fr;gap:22px;padding-block:0 60px}
+}
+
+/* The selected stone fragment accompanies the existing wordmark. */
+.brand-lockup{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.brand-lockup .brand-symbol{display:block;position:static;flex:none;width:39px;height:40px;object-fit:contain;transform:scale(1.4)}
+.brand-lockup .brand-image{display:block;position:static;flex:none;width:clamp(110px,12vw,164px);height:auto;object-fit:contain}
+.header .brand-lockup .brand-symbol{width:39px;height:40px}
+.header .brand-lockup .brand-image{width:112px}
+.paper-top .brand-lockup .brand-symbol{width:34px;height:35px}
+.paper-top .brand-lockup .brand-image{width:125px}
+.footer-brand.brand-lockup .brand-symbol{width:36px;height:38px}
+.footer-brand.brand-lockup .brand-image{width:138px}
+
+/* The source table plate is opaque; feather it into one continuous section. */
+.builders{background:#f8f7f3}
+.table-scene{background:transparent;border:0;box-shadow:none}
+.table-stage{mask-image:radial-gradient(ellipse 85% 83% at 50% 50%,#000 72%,transparent 100%)}
+@media(max-width:760px){
+  .brand-lockup{gap:6px}
+  .header .brand-lockup .brand-symbol{width:32px;height:34px}
+  .header .brand-lockup .brand-image{width:101px}
 }

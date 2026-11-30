@@ -34,7 +34,7 @@ function Confirmation() {
 
   return <>
     <header className="confirmation-header">
-      <a href={home} aria-label="For Builders, voltar ao início"><img src={asset('logo-transparent.png')} alt="For Builders" /></a>
+      <a className="brand-lockup" href={home} aria-label="For Builders, voltar ao início"><img className="brand-symbol" src={asset('for-builders-fragmento.png')} alt="" /><img className="brand-image" src={asset('logo-transparent.png')} alt="" /></a>
       <span>Seu lugar está reservado</span>
       <a className="header-return" href={home}>Voltar ao início <span aria-hidden="true">↗</span></a>
     </header>
@@ -68,7 +68,7 @@ function Confirmation() {
         <a className="return-button" href={home}>Voltar à For Builders <span aria-hidden="true">↗</span></a>
       </section>
     </main>
-    <footer className="confirmation-footer"><img src={asset('logo-transparent.png')} alt="For Builders" /><span>Para quem está construindo algo.</span></footer>
+    <footer className="confirmation-footer"><div className="brand-lockup"><img className="brand-symbol" src={asset('for-builders-fragmento.png')} alt="" /><img className="brand-image" src={asset('logo-transparent.png')} alt="For Builders" /></div><span>Para quem está construindo algo.</span></footer>
   </>;
 }
 
