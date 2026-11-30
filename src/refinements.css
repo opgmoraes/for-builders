@@ -418,7 +418,7 @@ footer.footer {
 
 /* The source table plate is opaque; feather it into one continuous section. */
 .builders{background:#f8f7f3}
-.table-scene{background:transparent;border:0;box-shadow:none;isolation:auto}
+.table-scene{background:var(--paper);border:0;box-shadow:none;isolation:isolate}
 .table-stage{isolation:auto;mix-blend-mode:normal;filter:none;-webkit-mask-image:none;mask-image:none}
 .table-stage>img:first-child{mix-blend-mode:multiply;filter:brightness(1.1)}
 @media(max-width:760px){
