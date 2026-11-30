@@ -419,8 +419,7 @@ footer.footer {
 /* The source table plate is opaque; feather it into one continuous section. */
 .builders{background:#f8f7f3}
 .table-scene{background:var(--paper);border:0;box-shadow:none;isolation:isolate}
-.table-stage{isolation:auto;mix-blend-mode:normal;filter:none;-webkit-mask-image:none;mask-image:none}
-.table-stage>img:first-child{mix-blend-mode:multiply;filter:brightness(1.1)}
+.table-stage{isolation:auto;mix-blend-mode:normal;filter:none;-webkit-mask-image:none;mask-image:none;background-color:var(--paper);background-image:var(--table-base);background-blend-mode:darken;background-size:100% 100%;background-repeat:no-repeat}
 @media(max-width:760px){
   .brand-lockup{gap:6px}
   .logo.brand-lockup{width:155px;flex-shrink:0}
