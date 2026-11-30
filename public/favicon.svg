@@ -2,10 +2,10 @@
   <rect width="64" height="64" rx="13" fill="#F8F7F3"/>
   <path d="M19 9 34 6 44 8 51 16 54 29 52 39 46 49 31 59 24 55 23 45 18 38 11 31 12 20Z" fill="#233E58"/>
   <path d="m20 18 27-1-2 4H22Z" fill="#FFFEFA"/>
-  <path d="M25 27h14" stroke="#FFFEFA" stroke-width="4" stroke-linecap="round"/>
-  <path d="M25 27c-7-3-12 1-12 7 0 5 3 8 8 8 4 0 7-3 7-7 0-3-2-5-5-5-2 0-4 2-4 4" fill="none" stroke="#FFFEFA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M39 27c7-3 12 1 12 7 0 5-3 8-8 8-4 0-7-3-7-7 0-3 2-5 5-5 2 0 4 2 4 4" fill="none" stroke="#FFFEFA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M29 32v3m4-3v3m4-3v3" stroke="#FFFEFA" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M20 27h24" fill="none" stroke="#FFFEFA" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M20 27c-4 0-7 3-7 7 0 4 2 6 6 6 3 0 5-2 5-4 0-2-1-3-3-3" fill="none" stroke="#FFFEFA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 27c4 0 7 3 7 7 0 4-2 6-6 6-3 0-5-2-5-4 0-2 1-3 3-3" fill="none" stroke="#FFFEFA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 32v4m4-4v4m4-4v4" stroke="#FFFEFA" stroke-width="2" stroke-linecap="round"/>
   <path d="m25 43 14 0 2 2H23Z" fill="#FFFEFA"/>
   <path d="M26 46h4v9l-4 3zm7 0h4v6l-4 3zm7 0h4v2l-4 3z" fill="#FFFEFA"/>
 </svg>
