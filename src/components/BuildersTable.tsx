@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react';
-
 const guests = [
   { name: "Arquimedes", field: "Matemática e engenharia" },
   { name: "Al-Jazari", field: "Mecanismos e autômatos" },
@@ -21,7 +19,8 @@ export function BuildersTable() {
     <figure className="table-art">
       <div className="table-scene">
         <div className="table-scene-shadow" aria-hidden="true" />
-        <div className="table-stage" role="img" aria-label="Uma mesa imaginária reúne inventores de várias épocas." style={{ '--table-base': `url("${asset('base-vazia.png')}")` } as CSSProperties}>
+        <div className="table-stage" role="img" aria-label="Uma mesa imaginária reúne inventores de várias épocas.">
+          <img className="table-base" src={asset('table-base-transparent.png')} alt="" />
           {Array.from({ length: 19 }, (_, index) => (
             <img className="object-layer" key={index} src={asset(`table/object-${index + 1}.png`)} alt="" loading="lazy" />
           ))}
