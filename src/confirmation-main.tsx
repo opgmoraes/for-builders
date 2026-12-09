@@ -16,7 +16,7 @@ function Confirmation() {
     const context = gsap.context(() => {
       gsap.fromTo('.welcome-copy > *', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' });
       gsap.timeline({ scrollTrigger: { trigger: '.courtyard-story', start: 'top top', end: 'bottom bottom', scrub: 1.2, invalidateOnRefresh: true } })
-        .fromTo('.confirmation-scene-backdrop', { scale: 1.03, yPercent: 1 }, { scale: 1.13, yPercent: -3, duration: 3, ease: 'none' }, 0)
+        .fromTo('.confirmation-scene-backdrop', { scale: 1.03 }, { scale: 1.1, duration: 3, ease: 'none' }, 0)
         .fromTo('.confirmation-scene-pillar-left', { xPercent: -2, yPercent: -1 }, { xPercent: 4, yPercent: -4, duration: 3, ease: 'none' }, 0)
         .fromTo('.confirmation-scene-pillar-right', { xPercent: 3, yPercent: -1 }, { xPercent: -4, yPercent: -4, duration: 3, ease: 'none' }, 0)
         .fromTo('.confirmation-scene-fragments', { xPercent: 2, yPercent: 8 }, { xPercent: -3, yPercent: -9, duration: 3, ease: 'none' }, 0)
