@@ -66,6 +66,7 @@
 
 /* A mesma forma e proporção do botão de inscrição da página principal. */
 .scroll-link,.return-button{min-height:44px;padding:13px 26px;border-radius:60px;corner-shape:squircle;font-size:14px;font-weight:400;line-height:normal}
+html{min-width:0}
 @media(max-width:700px){.scroll-link,.return-button{width:auto;max-width:100%;min-height:44px;padding:13px 26px;font-size:14px}}
 /* A imagem da coluna é larga; posicione pelo tamanho da própria imagem em tablets também. */
 @media(min-width:701px) and (max-width:900px){
