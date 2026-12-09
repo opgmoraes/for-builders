@@ -38,7 +38,7 @@ function Confirmation() {
         <p className="welcome-lede">{isPreview ? 'É assim que vamos receber você depois que a inscrição estiver conectada.' : 'Você entrou. Agora, a conversa continua na sua caixa de entrada.'}</p>
         <div className="delivery"><span className="delivery-time">7h</span><span>As edições chegarão pela manhã quando os envios começarem. Você já está na lista.</span></div>
         <p className="welcome-note">IA, startups e negócios do Brasil e do mundo. Aos sábados, um resumão para ligar os pontos da semana.</p>
-        <a className="scroll-link" href="#seu-lugar">Veja o lugar que espera por você <ArrowIcon direction="down" /></a>
+        <a className="scroll-link" href="#seu-lugar">Veja o lugar que espera por você</a>
       </div></section>
       <section id="seu-lugar" className="courtyard-story" aria-label="Uma aproximação pelo templo"><div className="courtyard-sticky">
         <div className="courtyard-art" role="img" aria-label="Pátio de templo grego ao entardecer, com céu profundo, colunas e luz dourada">
@@ -52,7 +52,7 @@ function Confirmation() {
       <section className="next-step" aria-labelledby="next-title">
         <p className="eyebrow">BEM-VINDO</p><h2 id="next-title">O primeiro passo<br /><em>já foi dado.</em></h2>
         <p>Quando os envios começarem, procure a For Builders na sua caixa de entrada. Se não encontrar a edição, confira também as abas Promoções e Spam.</p>
-        <a className="return-button" href={home}>Voltar à For Builders <ArrowIcon /></a>
+        <a className="return-button" href={home}>Voltar à For Builders</a>
       </section>
     </main>
     <footer className="confirmation-footer"><div className="brand-lockup"><img className="brand-symbol" src={asset('for-builders-fragmento.png')} alt="" /><img className="brand-image" src={asset('logo-transparent.png')} alt="For Builders" /></div><span>Para quem está construindo algo.</span></footer>

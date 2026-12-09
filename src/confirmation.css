@@ -63,3 +63,12 @@
 }
 @media(max-width:700px){.courtyard-story{height:190svh}}
 @media(prefers-reduced-motion:reduce){.scroll-link,.return-button{transition:none}}
+
+/* A mesma forma e proporção do botão de inscrição da página principal. */
+.scroll-link,.return-button{min-height:44px;padding:13px 26px;border-radius:60px;corner-shape:squircle;font-size:14px;font-weight:400;line-height:normal}
+@media(max-width:700px){.scroll-link,.return-button{width:auto;max-width:100%;min-height:44px;padding:13px 26px;font-size:14px}}
+/* A imagem da coluna é larga; posicione pelo tamanho da própria imagem em tablets também. */
+@media(min-width:701px) and (max-width:900px){
+  .confirmation-scene-pillar-wrap{width:clamp(150px,30vw,260px)}
+  .confirmation-scene-pillar-wrap>img{height:106%;bottom:-3%;left:0;right:auto;transform:translateX(-28%)}
+}
