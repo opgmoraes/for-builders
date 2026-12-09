@@ -35,6 +35,14 @@
     @media(max-width:350px){.brand-word{width:112px}.brand-mark{width:34px;height:34px}.hero-inner{width:calc(100% - 28px)}h1{font-size:56px}.hero-art{height:285px}.links,.footnote{width:calc(100% - 28px)}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.layer{opacity:1!important;filter:none!important;transform:none!important}}
   </style>
+  <style>
+    /* Links sem réguas atravessando as ilustrações ou o conteúdo. */
+    .hero{border-bottom:0}
+    .hero-art{margin-bottom:0}
+    .links{column-gap:38px;row-gap:12px;border:0;padding-block:12px}
+    .secondary-link,.secondary-link:nth-child(odd),.secondary-link:nth-child(even){border:0;padding-left:2px}
+    @media(max-width:760px){.hero-art{margin-bottom:0}.links{row-gap:4px;padding-block:8px}.secondary-link,.secondary-link:nth-child(odd),.secondary-link:nth-child(even){border:0;padding-left:6px}}
+  </style>
 </head>
 <body>
   <div class="page">

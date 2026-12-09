@@ -12,14 +12,15 @@ const home = import.meta.env.BASE_URL;
 function Confirmation() {
   const isPreview = new URLSearchParams(window.location.search).has('preview');
   useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const context = gsap.context(() => {
       gsap.fromTo('.welcome-copy > *', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' });
       gsap.timeline({ scrollTrigger: { trigger: '.courtyard-story', start: 'top top', end: 'bottom bottom', scrub: 1.2, invalidateOnRefresh: true } })
-        .fromTo('.confirmation-scene-backdrop', { scale: 1.02, yPercent: 0 }, { scale: 1.16, yPercent: -2, duration: 2.6, ease: 'none' }, 0)
-        .fromTo('.confirmation-scene-pillars', { scale: 1.02, yPercent: 2 }, { scale: 1.13, yPercent: -1, duration: 2.6, ease: 'none' }, 0)
-        .fromTo('.confirmation-scene-fragments', { xPercent: 2, yPercent: 7 }, { xPercent: -3, yPercent: -8, duration: 2.6, ease: 'none' }, 0)
-        .fromTo('.confirmation-scene-halo', { autoAlpha: 0.3, scale: 0.92, xPercent: -3 }, { autoAlpha: 0.8, scale: 1.12, xPercent: 5, duration: 2.6, ease: 'none' }, 0)
-        .fromTo('.confirmation-scene-caption', { autoAlpha: 0, y: 30, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.8, ease: 'power2.out' }, 1.05);
+        .fromTo('.confirmation-scene-backdrop', { scale: 1.03, yPercent: 1 }, { scale: 1.13, yPercent: -3, duration: 3, ease: 'none' }, 0)
+        .fromTo('.confirmation-scene-pillar-left', { xPercent: -2, yPercent: 3 }, { xPercent: 4, yPercent: -2, duration: 3, ease: 'none' }, 0)
+        .fromTo('.confirmation-scene-pillar-right', { xPercent: 3, yPercent: 2 }, { xPercent: -4, yPercent: -3, duration: 3, ease: 'none' }, 0)
+        .fromTo('.confirmation-scene-fragments', { xPercent: 2, yPercent: 8 }, { xPercent: -3, yPercent: -9, duration: 3, ease: 'none' }, 0)
+        .fromTo('.confirmation-scene-caption', { autoAlpha: 0, y: 30, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.9, ease: 'power2.out' }, 0.18);
     });
     return () => context.revert();
   }, []);
@@ -40,11 +41,11 @@ function Confirmation() {
         <a className="scroll-link" href="#seu-lugar">Veja o lugar que espera por você <ArrowIcon direction="down" /></a>
       </div></section>
       <section id="seu-lugar" className="courtyard-story" aria-label="Uma aproximação pelo templo"><div className="courtyard-sticky">
-        <div className="courtyard-art" role="img" aria-label="Pátio grego de pedra clara com colunas e luz suave">
-          <div className="confirmation-scene-halo" aria-hidden="true" />
-          <img className="confirmation-scene-backdrop" src={asset('confirmation-courtyard-v1.png')} alt="" />
-          <img className="confirmation-scene-pillars" src={asset('confirmation-columns-v1.png')} alt="" aria-hidden="true" />
-          <img className="confirmation-scene-fragments" src={asset('confirmation-fragments-v1.png')} alt="" aria-hidden="true" />
+        <div className="courtyard-art" role="img" aria-label="Pátio de templo grego ao entardecer, com céu profundo, colunas e luz dourada">
+          <img className="confirmation-scene-backdrop" src={asset('confirmation-courtyard-v2.png')} alt="" />
+          <div className="confirmation-scene-pillar-wrap confirmation-scene-pillar-left" aria-hidden="true"><img src={asset('confirmation-pillar-v2.png')} alt="" /></div>
+          <div className="confirmation-scene-pillar-wrap confirmation-scene-pillar-right" aria-hidden="true"><img src={asset('confirmation-pillar-v2.png')} alt="" /></div>
+          <img className="confirmation-scene-fragments" src={asset('confirmation-fragments-v2.png')} alt="" aria-hidden="true" />
         </div>
         <div className="scene-caption confirmation-scene-caption"><span>FOR BUILDERS</span><h2>Tem lugar para<br /><em>a sua próxima ideia.</em></h2><p>Sua próxima leitura já tem lugar reservado.</p></div>
       </div></section>
