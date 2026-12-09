@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="O que importa em inteligência artificial, startups e negócios. Notícias e contexto, direto ao ponto, na newsletter For Builders.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <title>For Builders — Notícias com contexto</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f7f3;
+      --ink: #22211e;
+      --navy: #233e58;
+      --blue: #294873;
+      --terra: #93452d;
+      --stone: #d9d6ce;
+      --ease-out: cubic-bezier(.23, 1, .32, 1);
+      font-family: "DM Sans", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; }
+    body { min-height: 100vh; margin: 0; background: var(--paper); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #d78d69; outline-offset: 5px; }
+
+    .page { min-height: 100svh; display: flex; flex-direction: column; overflow: clip; }
+    .masthead {
+      width: min(1100px, calc(100% - 56px));
+      min-height: 88px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; width: fit-content; }
+    .brand-mark { width: 44px; height: 44px; object-fit: contain; }
+    .brand-word { width: 144px; height: auto; display: block; mix-blend-mode: multiply; }
+    .masthead-note { color: #6f6a61; font-size: 12px; letter-spacing: .02em; }
+
+    .hero {
+      isolation: isolate;
+      position: relative;
+      flex: 1;
+      min-height: 630px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--paper);
+      background: var(--navy);
+      text-align: center;
+    }
+    .hero-art, .hero-shade, .hero-warmth { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-art {
+      z-index: -3;
+      object-fit: cover;
+      object-position: center 57%;
+      transform: scale(1.035);
+      animation: scene-arrive 1.4s var(--ease-out) both;
+    }
+    .hero-shade {
+      z-index: -2;
+      background: linear-gradient(180deg, rgb(24 43 62 / 52%) 0%, rgb(24 43 62 / 70%) 49%, rgb(24 43 62 / 87%) 100%);
+    }
+    .hero-warmth {
+      z-index: -1;
+      background: radial-gradient(ellipse at 50% 84%, rgb(147 69 45 / 27%), transparent 52%);
+      opacity: .9;
+      animation: warmth-breathe 12s ease-in-out infinite alternate;
+    }
+    .hero-inner {
+      width: min(800px, calc(100% - 48px));
+      padding: 76px 0 94px;
+    }
+    .eyebrow {
+      margin: 0 0 25px;
+      color: #e7b18f;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: enter 750ms var(--ease-out) 120ms forwards;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 0 auto;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(58px, 7.2vw, 96px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .96;
+      text-wrap: balance;
+      opacity: 0;
+      animation: enter 850ms var(--ease-out) 210ms forwards;
+    }
+    h1 em { color: #e7b18f; font-weight: 400; }
+    .summary {
+      max-width: 490px;
+      margin: 25px auto 30px;
+      color: rgb(248 247 243 / 88%);
+      font-size: 16px;
+      line-height: 1.75;
+      opacity: 0;
+      animation: enter 850ms var(--ease-out) 320ms forwards;
+    }
+    .primary-link {
+      min-height: 58px;
+      padding: 0 31px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--paper);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      box-shadow: 0 12px 34px rgb(10 22 34 / 24%);
+      transition: color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-out);
+      opacity: 0;
+      animation: enter 850ms var(--ease-out) 430ms forwards;
+    }
+    .primary-link:hover { background: transparent; color: var(--paper); }
+    .primary-link:active { transform: translateY(1px); }
+    .links {
+      width: min(650px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 30px 0 33px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 34px;
+    }
+    .secondary-link {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--stone);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      animation: enter 700ms var(--ease-out) both;
+    }
+    .secondary-link:nth-child(1) { animation-delay: 540ms; }
+    .secondary-link:nth-child(2) { animation-delay: 620ms; }
+    .secondary-link span:last-child { color: var(--terra); font-size: 20px; transition: transform 180ms var(--ease-out); }
+    .secondary-link:hover span:last-child { transform: translateX(4px); }
+    .footnote {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 24px 24px;
+      color: #716c64;
+      font-size: 11px;
+      letter-spacing: .035em;
+      text-align: center;
+      opacity: 0;
+      animation: enter 700ms var(--ease-out) 700ms forwards;
+    }
+    .footnote span { color: var(--terra); }
+
+    @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scene-arrive { from { opacity: .65; transform: scale(1.075); } to { opacity: 1; transform: scale(1.035); } }
+    @keyframes warmth-breathe { from { opacity: .58; transform: scale(1); } to { opacity: .92; transform: scale(1.04); } }
+
+    @media (min-width: 900px) {
+      .hero { min-height: 670px; }
+      .hero-art { object-position: center 61%; }
+    }
+    @media (max-width: 600px) {
+      .masthead { width: calc(100% - 36px); min-height: 76px; }
+      .brand { gap: 7px; }
+      .brand-mark { width: 39px; height: 39px; }
+      .brand-word { width: 129px; }
+      .masthead-note { font-size: 10px; text-align: right; }
+      .hero { min-height: 610px; min-height: max(610px, calc(100svh - 208px)); }
+      .hero-art { object-position: 58% center; }
+      .hero-shade { background: linear-gradient(180deg, rgb(24 43 62 / 52%) 0%, rgb(24 43 62 / 70%) 42%, rgb(24 43 62 / 90%) 100%); }
+      .hero-inner { width: calc(100% - 42px); padding: 74px 0 80px; }
+      .eyebrow { max-width: 30ch; margin: 0 auto 21px; font-size: 10px; letter-spacing: .13em; line-height: 1.6; }
+      h1 { max-width: 480px; font-size: clamp(54px, 13.5vw, 74px); line-height: .96; }
+      .summary { max-width: 350px; margin: 23px auto 25px; font-size: 14px; line-height: 1.7; }
+      .primary-link { min-height: 54px; padding-inline: 26px; font-size: 13px; }
+      .links { width: calc(100% - 42px); padding: 19px 0 24px; grid-template-columns: 1fr; }
+      .secondary-link { min-height: 52px; font-size: 13px; }
+      .footnote { padding-bottom: max(20px, env(safe-area-inset-bottom)); font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .primary-link:hover { transform: translateY(-2px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="../" aria-label="For Builders — página inicial">
+        <img class="brand-mark" src="../assets/for-builders-fragmento.png" alt="">
+        <img class="brand-word" src="../assets/logo-transparent.png" alt="For Builders">
+      </a>
+      <span class="masthead-note">Notícias com contexto</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <img class="hero-art" src="../assets/confirmation-temple-background.jpg" alt="" fetchpriority="high">
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-warmth" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <p class="eyebrow">Newsletter · IA · Startups · Negócios</p>
+          <h1 id="page-title">O que importa.<br><em>Sem ruído.</em></h1>
+          <p class="summary">Notícias e contexto para entender o que está mudando em IA, startups e negócios. Uma leitura diária e o resumão da semana no sábado.</p>
+          <a class="primary-link" href="../#inscricao">Entrar na lista grátis</a>
+        </div>
+      </section>
+
+      <nav class="links" aria-label="Mais da For Builders">
+        <a class="secondary-link" href="../#edicao"><span>O que chega no e-mail</span><span aria-hidden="true">↗</span></a>
+        <a class="secondary-link" href="../#builders"><span>A For Builders</span><span aria-hidden="true">↗</span></a>
+      </nav>
+    </main>
+
+    <footer class="footnote"><span>✳</span> Uma publicação para acompanhar o que está acontecendo.</footer>
+  </div>
+</body>
+</html>
