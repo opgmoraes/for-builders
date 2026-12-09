@@ -427,3 +427,12 @@ footer.footer {
   .header .brand-lockup .brand-symbol{width:42px;height:39px}
   .header .brand-lockup .brand-image{width:101px}
 }
+
+/* Em aparelhos compactos, preserve a marca e mantenha a chamada inteira no cabeçalho. */
+@media(max-width:360px){
+  .header{gap:8px;padding-inline:10px}
+  .logo.brand-lockup{width:136px}
+  .header .brand-lockup .brand-symbol{width:35px;height:34px}
+  .header .brand-lockup .brand-image{width:89px}
+  .header .nav-cta{font-size:10px}
+}

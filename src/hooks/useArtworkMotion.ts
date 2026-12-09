@@ -13,6 +13,8 @@ export function useArtworkMotion() {
         gsap.from(".hero-copy", { opacity: 0.72, y: 9, duration: 0.65, ease: "power2.out" });
       }
       const distance = () => window.innerWidth <= 600 ? 11 : 24;
+      const heroScrollLength = () => window.innerHeight * (window.innerWidth <= 600 ? 0.78 : 1.05);
+      const tableScrollLength = () => window.innerHeight * (window.innerWidth <= 760 ? 2.1 : 2.7);
       const human = prepareArmArtwork(".hand-human canvas", "human");
       const robot = prepareArmArtwork(".hand-robot canvas", "robot");
       const hands = gsap.timeline({
@@ -20,7 +22,7 @@ export function useArtworkMotion() {
         scrollTrigger: {
           trigger: ".hero-scene",
           start: "clamp(top 17%)",
-          end: () => "+=" + Math.round(window.innerHeight * 1.3),
+          end: () => "+=" + Math.round(heroScrollLength()),
           pin: true,
           scrub: 0.5,
           invalidateOnRefresh: true,
@@ -49,9 +51,10 @@ export function useArtworkMotion() {
         scrollTrigger: {
           trigger: ".table-scene",
           start: "top 9%",
-          end: () => "+=" + Math.round(window.innerHeight * 3.5),
+          end: () => "+=" + Math.round(tableScrollLength()),
           pin: true,
           scrub: 0.45,
+          invalidateOnRefresh: true,
         },
       });
       const labels = gsap.utils.toArray<HTMLElement>(".guest-label");

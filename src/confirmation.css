@@ -61,4 +61,5 @@
   .scroll-link,.return-button{font-size:12px;min-height:46px;padding:12px 19px}
   .return-button{width:min(100%,310px);justify-content:center}
 }
+@media(max-width:700px){.courtyard-story{height:190svh}}
 @media(prefers-reduced-motion:reduce){.scroll-link,.return-button{transition:none}}
