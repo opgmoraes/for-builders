@@ -42,6 +42,11 @@
     .links{column-gap:38px;row-gap:12px;border:0;padding-block:12px}
     .secondary-link,.secondary-link:nth-child(odd),.secondary-link:nth-child(even){border:0;padding-left:2px}
     @media(max-width:760px){.hero-art{margin-bottom:0}.links{row-gap:4px;padding-block:8px}.secondary-link,.secondary-link:nth-child(odd),.secondary-link:nth-child(even){border:0;padding-left:6px}}
+    /* O CTA acompanha a página de captação e não desloca seu conteúdo no hover. */
+    .primary-link{min-height:44px;padding:13px 26px;border-radius:60px;gap:12px;font-size:14px;font-weight:600;box-shadow:none}
+    .primary-link:hover{background:#142a3e;transform:translateY(-2px);box-shadow:none}
+    .primary-link:active{transform:translateY(0);box-shadow:none}
+    @media(prefers-reduced-motion:reduce){.layer-sculpture{transform:translateX(-50%)!important}}
   </style>
 </head>
 <body>
@@ -64,7 +69,6 @@
           </div>
           <div class="hero-art" aria-label="Ilustração em camadas de uma coluna grega fragmentada" role="img">
             <div class="art-glow" aria-hidden="true"></div><div class="art-ellipse" aria-hidden="true"></div>
-            <img class="layer layer-architecture" src="../assets/bio-atmosfera-v1.webp" alt="" aria-hidden="true" loading="eager">
             <img class="layer layer-sculpture" src="../assets/bio-coluna-3d-v1.webp" alt="" aria-hidden="true" fetchpriority="high">
             <img class="layer layer-fragments" src="../assets/bio-fragmentos-v1.webp" alt="" aria-hidden="true" loading="eager">
             <svg class="column col-back" viewBox="0 0 520 620" fill="none" aria-hidden="true">
