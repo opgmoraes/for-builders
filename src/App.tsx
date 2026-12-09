@@ -63,8 +63,8 @@ return (<>
 </div>
 </section>
 <section className="rhythm wrap">
-<div><p className="eyebrow">No seu ritmo</p><h2>Escolha quando ler.</h2></div>
-<div className="rhythm-options"><article><div><h3>A edição matinal</h3><p>Uma seleção diária de IA, startups e negócios, com espaço para o Brasil e o mundo.</p></div></article><article><div><h3>O resumão de sábado</h3><p>A semana conectada em uma leitura. Para retomar o que realmente merece atenção.</p></div></article></div>
+<div><p className="eyebrow">Uma leitura para acompanhar</p><h2>Uma edição por dia.<br />Mais contexto no sábado.</h2></div>
+<div className="rhythm-options"><article><div><span className="rhythm-label">Todos os dias</span><h3>A edição matinal</h3><p>Uma seleção diária de IA, startups e negócios, com espaço para o Brasil e o mundo.</p></div></article><article><div><span className="rhythm-label">Sábado · no mesmo e-mail</span><h3>O resumão da semana</h3><p>Além das notícias do dia, os acontecimentos da semana conectados em uma leitura.</p></div></article></div>
 </section>
 <section className="faq wrap" aria-labelledby="faq-title">
 <div className="faq-intro">

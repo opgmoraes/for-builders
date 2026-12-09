@@ -441,3 +441,21 @@ footer.footer {
   .rhythm,.faq{width:min(1216px,calc(100% - 96px));max-width:1216px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,80px);align-items:start}
   .rhythm-options article:first-child h3{margin-top:0}
 }
+
+/* Agrupar as duas partes da edição e dar espaço à leitura. */
+.rhythm-options{display:grid;gap:14px}
+.rhythm-options article,.rhythm-options article:first-child,.rhythm-options article+article{margin:0;padding:24px 28px;background:#eeece5;border-radius:20px;display:block}
+.rhythm-options h3,.rhythm-options article:first-child h3{margin:10px 0 10px;font-size:clamp(28px,2.6vw,36px)}
+.rhythm-options p:not(.eyebrow){margin:0;max-width:44ch;line-height:1.65}
+.rhythm-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+@media(max-width:760px){
+  .edition{padding-block:88px}
+  .edition-layout{gap:38px}
+  .builders-copy{padding-block:78px 34px}
+  .builders-copy .dark-link{display:flex;width:fit-content;max-width:100%;margin:26px auto 0;justify-content:center;text-align:center}
+  .edition-context .text-link{display:block;width:fit-content;max-width:100%;margin:18px auto 0;text-align:center}
+  .rhythm{padding-block:88px;gap:36px}
+  .rhythm-options article,.rhythm-options article:first-child,.rhythm-options article+article{padding:22px}
+  .faq{padding-block:10px 80px}
+  .final-copy{padding-block:64px 40px}
+}
