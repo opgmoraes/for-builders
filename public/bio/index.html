@@ -51,7 +51,7 @@
     /* Links com área de toque e tratamento de botão, mantendo a hierarquia editorial. */
     .links{gap:14px;padding-block:20px}
     .secondary-link,.secondary-link:nth-child(odd),.secondary-link:nth-child(even){grid-template-columns:30px 40px minmax(0,1fr) 28px;gap:14px;min-height:110px;padding:20px 22px;border:1px solid #d8d4ca;border-radius:20px;background:#fffdf8;box-shadow:0 6px 20px rgb(35 62 88 / 5%);transition:transform .25s var(--ease),border-color .25s ease,box-shadow .25s ease}
-    .secondary-link::after{content:'↗';display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e9edf0;color:var(--navy);font:18px/1 Arial,sans-serif}
+    .secondary-link::after{content:'';display:block;width:28px;height:28px;border-radius:50%;background:#e9edf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23233e58' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19 19 5M7 5h12v12'/%3E%3C/svg%3E") center/16px 16px no-repeat}
     .secondary-link:hover{padding:20px 22px;transform:translateY(-3px);border-color:#9baab5;background:#fffdf8;box-shadow:0 10px 24px rgb(35 62 88 / 10%)}
     .secondary-link:focus-visible{outline:3px solid #93452d;outline-offset:3px}
     @media(min-width:761px){.scene-backdrop{display:none}}

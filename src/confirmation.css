@@ -73,3 +73,9 @@ html{min-width:0}
   .confirmation-scene-pillar-wrap{width:clamp(150px,30vw,260px)}
   .confirmation-scene-pillar-wrap>img{height:106%;bottom:-3%;left:0;right:auto;transform:translateX(-28%)}
 }
+/* Cada coluna é ancorada à borda externa, sem recortes intermediários. */
+.confirmation-scene-pillar-wrap{width:35%;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.confirmation-scene-pillar-wrap>img{height:108%;bottom:-4%;left:auto;right:auto;max-width:none}
+.confirmation-scene-pillar-left>img{left:0;transform:translateX(-50%)}
+.confirmation-scene-pillar-right>img{right:0;left:auto;transform:translateX(50%) scaleX(-1);scale:none}
+@media(max-width:700px){.confirmation-scene-pillar-wrap>img{height:105%;bottom:-3%}}

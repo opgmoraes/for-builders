@@ -436,3 +436,8 @@ footer.footer {
   .header .brand-lockup .brand-image{width:89px}
   .header .nav-cta{font-size:10px}
 }
+/* Manter as duas seções na mesma grade e alinhar seus primeiros títulos. */
+@media(min-width:761px){
+  .rhythm,.faq{width:min(1216px,calc(100% - 96px));max-width:1216px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,80px);align-items:start}
+  .rhythm-options article:first-child h3{margin-top:0}
+}
