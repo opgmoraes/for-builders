@@ -78,4 +78,5 @@ html{min-width:0}
 .confirmation-scene-pillar-wrap>img{height:108%;bottom:-4%;left:auto;right:auto;max-width:none}
 .confirmation-scene-pillar-left>img{left:0;transform:translateX(-50%)}
 .confirmation-scene-pillar-right>img{right:0;left:auto;transform:translateX(50%) scaleX(-1);scale:none}
-@media(max-width:700px){.confirmation-scene-pillar-wrap>img{height:105%;bottom:-3%}}
+/* A sobra no topo mantém os capitéis encostados à borda durante o parallax. */
+.confirmation-scene-pillar-wrap>img{height:116%;bottom:-4%}
