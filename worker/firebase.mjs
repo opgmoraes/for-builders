@@ -58,3 +58,52 @@ export async function saveSubscriber(env, email, syncState, fetcher = fetch) {
   });
   if (!response.ok) throw new Error("Firestore write failed");
 }
+
+async function firestoreRequest(env, path, options = {}, fetcher = fetch) {
+  const serviceAccount = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON);
+  if (serviceAccount.project_id !== env.FIREBASE_PROJECT_ID) throw new Error("Firebase project mismatch");
+  const token = await accessToken(serviceAccount, fetcher);
+  return fetcher(`https://firestore.googleapis.com/v1/projects/${env.FIREBASE_PROJECT_ID}/databases/(default)/documents/${path}`, {
+    ...options,
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json", ...options.headers },
+  });
+}
+
+function decodeFirestoreValue(value) {
+  if ("stringValue" in value) return value.stringValue;
+  if ("booleanValue" in value) return value.booleanValue;
+  if ("integerValue" in value) return Number(value.integerValue);
+  if ("timestampValue" in value) return value.timestampValue;
+  if ("arrayValue" in value) return (value.arrayValue.values || []).map(decodeFirestoreValue);
+  if ("mapValue" in value) return Object.fromEntries(Object.entries(value.mapValue.fields || {}).map(([key, item]) => [key, decodeFirestoreValue(item)]));
+  return null;
+}
+
+function encodeFirestoreValue(value) {
+  if (typeof value === "string") return { stringValue: value };
+  if (typeof value === "boolean") return { booleanValue: value };
+  if (typeof value === "number") return Number.isInteger(value) ? { integerValue: String(value) } : { doubleValue: value };
+  if (Array.isArray(value)) return { arrayValue: { values: value.map(encodeFirestoreValue) } };
+  if (value && typeof value === "object") return { mapValue: { fields: Object.fromEntries(Object.entries(value).map(([key, item]) => [key, encodeFirestoreValue(item)])) } };
+  return { nullValue: null };
+}
+
+export async function listCampaigns(env, fetcher = fetch) {
+  const result = await firestoreRequest(env, "campaigns", {}, fetcher);
+  if (result.status === 404) return [];
+  if (!result.ok) throw new Error("Firestore campaign list failed");
+  const body = await result.json();
+  return (body.documents || []).map(document => ({
+    id: document.name.split("/").at(-1),
+    ...Object.fromEntries(Object.entries(document.fields || {}).map(([key, value]) => [key, decodeFirestoreValue(value)])),
+  }));
+}
+
+export async function saveCampaign(env, campaign, id, fetcher = fetch) {
+  const path = id ? `campaigns/${encodeURIComponent(id)}` : "campaigns";
+  const query = id ? `?${Object.keys(campaign).map(field => `updateMask.fieldPaths=${encodeURIComponent(field)}`).join("&")}` : "";
+  const fields = Object.fromEntries(Object.entries(campaign).map(([key, value]) => [key, encodeFirestoreValue(value)]));
+  const result = await firestoreRequest(env, `${path}${query}`, { method: id ? "PATCH" : "POST", body: JSON.stringify({ fields }) }, fetcher);
+  if (!result.ok) throw new Error("Firestore campaign save failed");
+  return result.json();
+}

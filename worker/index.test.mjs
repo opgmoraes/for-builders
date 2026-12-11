@@ -102,3 +102,30 @@ test("admin route returns the verified account", async () => {
   const result = await handleRequest(adminRequest, env, services);
   assert.deepEqual(await result.json(), { ok: true, email: "owner@example.com" });
 });
+
+test("campaigns reject unauthenticated reads and writes", async () => {
+  const services = { verifyAdmin: async () => null, listCampaigns: async () => { throw new Error("should not read"); }, saveCampaign: async () => { throw new Error("should not write"); } };
+  for (const method of ["GET", "POST"]) {
+    const result = await handleRequest(new Request("https://worker.example/admin/campaigns", { method, headers: { origin } }), env, services);
+    assert.equal(result.status, 403);
+  }
+});
+
+test("campaigns list and save valid drafts for an administrator", async () => {
+  const draft = { brand: "Marca", product: "Produto", copy: "Texto aprovado", imageUrl: "", targetUrl: "https://example.com", startDate: "2026-12-12", endDate: "2026-12-13", channels: ["email"], placements: { email: "footer" }, status: "draft" };
+  const services = { verifyAdmin: async () => ({ uid: "owner" }), listCampaigns: async () => [draft], saveCampaign: async (_env, campaign) => campaign };
+  const headers = { origin, "content-type": "application/json" };
+  const listed = await handleRequest(new Request("https://worker.example/admin/campaigns", { headers }), env, services);
+  assert.equal(listed.status, 200);
+  assert.equal((await listed.json()).campaigns[0].brand, "Marca");
+  const saved = await handleRequest(new Request("https://worker.example/admin/campaigns", { method: "POST", headers, body: JSON.stringify(draft) }), env, services);
+  assert.equal(saved.status, 200);
+  assert.equal((await saved.json()).campaign.status, "draft");
+});
+
+test("campaigns reject invalid periods before writing", async () => {
+  const services = { verifyAdmin: async () => ({ uid: "owner" }), saveCampaign: async () => { throw new Error("should not write"); } };
+  const result = await handleRequest(new Request("https://worker.example/admin/campaigns", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify({ brand: "Marca", product: "Produto", copy: "Texto", targetUrl: "https://example.com", startDate: "2026-12-13", endDate: "2026-12-12", channels: ["email"], placements: { email: "footer" }, status: "draft" }) }), env, services);
+  assert.equal(result.status, 400);
+  assert.deepEqual(await result.json(), { error: "invalid_date_range" });
+});

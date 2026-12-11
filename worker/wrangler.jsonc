@@ -3,6 +3,7 @@
   "main": "index.mjs",
   "compatibility_date": "2026-11-30",
   "preview_urls": false,
+  "keep_vars": true,
   "observability": { "enabled": true, "logs": { "enabled": true } },
   "account_id": "f15b1b8d9d741288490257c78e2335ab",
   "secrets": {
