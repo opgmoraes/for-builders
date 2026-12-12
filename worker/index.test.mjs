@@ -129,3 +129,14 @@ test("campaigns reject invalid periods before writing", async () => {
   assert.equal(result.status, 400);
   assert.deepEqual(await result.json(), { error: "invalid_date_range" });
 });
+
+test("campaign update keeps its document ID and saves the new state", async () => {
+  const calls = [];
+  const campaign = { id: "campaign-123", brand: "Marca", product: "Produto", copy: "Texto", imageUrl: "", targetUrl: "https://example.com", startDate: "2026-12-12", endDate: "2026-12-19", channels: ["email"], placements: { email: "footer" }, status: "paused" };
+  const services = { verifyAdmin: async () => ({ uid: "owner" }), saveCampaign: async (_env, data, id) => { calls.push({ data, id }); return data; } };
+  const result = await handleRequest(new Request("https://worker.example/admin/campaigns", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(campaign) }), env, services);
+  assert.equal(result.status, 200);
+  assert.equal(calls[0].id, "campaign-123");
+  assert.equal(calls[0].data.status, "paused");
+  assert.equal("id" in calls[0].data, false);
+});
